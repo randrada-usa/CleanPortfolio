@@ -256,11 +256,20 @@ const categoryCopy: Record<CertificationCategory, string> = {
   "Hackathons & Events": "Rapid building, community participation, workshops, and collaborative technology events.",
 };
 
+const featuredPreviewSlug: Partial<Record<CertificationCategory, string>> = {
+  "Artificial Intelligence": "claude-code-101",
+  "Hackathons & Events": "relx-ai-summit-academe-hackathon",
+};
+
+function previewCertification(items: Certification[], category: CertificationCategory) {
+  return items.find((item) => item.slug === featuredPreviewSlug[category]) ?? items[0];
+}
+
 function CertificationsSection({ certifications }: { certifications: Certification[] }) {
   const [open, setOpen] = useState<CertificationCategory | null>("Data & Analytics");
   const reducedMotion = useReducedMotion();
   const previewImages = useMemo(() => certificationCategories.flatMap((category) => {
-    const image = certifications.find((item) => item.category === category)?.image;
+    const image = previewCertification(certifications.filter((item) => item.category === category), category)?.image;
     return image ? [{ src: image }] : [];
   }), [certifications]);
   const { sectionRef, enabled: showPreviews } = usePreviewImages(
@@ -315,10 +324,10 @@ function CertificationsSection({ certifications }: { certifications: Certificati
                   </div>
                 </div>
                 <AnimatePresence initial={false}>
-                  {showPreviews && active && items[0]?.image && (
+                  {showPreviews && active && previewCertification(items, category)?.image && (
                     <motion.img
                       className="cert-preview"
-                      src={items[0].image}
+                      src={previewCertification(items, category).image}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
