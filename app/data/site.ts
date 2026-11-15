@@ -402,6 +402,7 @@ export const certifications: Certification[] = [
   cert("Claude 101", "Anthropic", "Artificial Intelligence", "Anthropic Claude 101.webp", "Foundational use of Claude for structured knowledge work."),
   cert("Claude Code 101", "Anthropic", "Artificial Intelligence", "Anthropic Claude Code 101.webp", "Agentic coding workflows with Claude Code."),
   cert("Foundations of Prompt Engineering", "AWS", "Cloud & Development", "AWS Foundations of Prompt Engineering.webp", "Prompt-engineering foundations for generative AI applications."),
+  cert("Cloud Computing Fundamentals", "IBM SkillsBuild", "Cloud & Development", "IBM Cloud Computing Fundamentals.webp", "Core cloud computing concepts, service and deployment models, and the benefits and considerations of moving workloads to the cloud."),
   cert("Python Developer Associate", "DataCamp", "Cloud & Development", "DataCamp Python Developer Associate.webp", "Associate-level certification in Python software development."),
   cert("Python Essentials 1", "Cisco", "Cloud & Development", "CISCO Python Essentials 1.webp", "Core Python syntax, control flow, data structures, and functions."),
   cert("Networking Basics", "Cisco Networking Academy", "Cloud & Development", "CISCO Networking Basics.webp", "Foundations of network communication, protocols, Ethernet, IP addressing, routing, connectivity troubleshooting, and secure wired and wireless networks."),
